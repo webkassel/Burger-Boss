@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Burger Boss Kassel · Halal Burger, hausgemacht, offene Küche</title>
+<meta name="description" content="Burger Boss in der Hedwigstraße 9, Kassel. Hausgemachte Patties aus 100 % Halal-Rindfleisch, selbst gemachte Saucen, offene Küche. Auch vegan – mit dem Vegano Boss. Di–So geöffnet." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#120E0A;
+    --ink-2:#1B1510;
+    --ink-3:#271E16;
+    --gold:#F4B12B;
+    --gold-deep:#E0950E;
+    --ember:#E2401C;
+    --cream:#F6EEDF;
+    --muted:#A99B86;
+    --line:rgba(246,238,223,.12);
+    --display:'Bricolage Grotesque',sans-serif;
+    --body:'Hanken Grotesk',sans-serif;
+    --mono:'Space Mono',monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;
+    transition:background .3s ease,border-color .3s ease,padding .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(18,14,10,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:12px 24px;
+  }
+  .brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .brand b{color:var(--gold)}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--cream);opacity:.85;transition:opacity .2s}
+  .nav-links a:hover{opacity:1;color:var(--gold)}
+  .nav-cta{
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;
+    border:1px solid var(--gold);color:var(--gold);
+    padding:9px 16px;border-radius:999px;transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--ink)}
+  .burger-btn{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative}
+  .burger-btn span{position:absolute;left:0;width:100%;height:2px;background:var(--cream);transition:.25s}
+  .burger-btn span:nth-child(1){top:0}
+  .burger-btn span:nth-child(2){top:10px}
+  .burger-btn span:nth-child(3){top:20px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;position:relative;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:120px 0 60px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;z-index:0;
+    width:90vw;max-width:900px;height:900px;
+    right:-12%;top:-8%;
+    background:radial-gradient(circle at center, rgba(244,177,43,.22), rgba(226,64,28,.10) 40%, transparent 68%);
+    filter:blur(8px);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;
+    background:var(--ink-2);border:1px solid var(--line);
+    padding:8px 15px;border-radius:999px;margin-bottom:26px;
+  }
+  .status .led{width:9px;height:9px;border-radius:50%;background:var(--muted);position:relative}
+  .status.open .led{background:#54d06a;box-shadow:0 0 10px #54d06a}
+  .status.open .led::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #54d06a;animation:pulse 2s infinite}
+  .status.closed .led{background:var(--ember)}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+
+  h1{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:clamp(4rem,17vw,15rem);
+    line-height:.84;
+    letter-spacing:-.03em;
+    text-transform:uppercase;
+  }
+  h1 .l2{display:block;color:var(--gold);position:relative}
+  h1 .l2 em{font-style:normal;-webkit-text-stroke:2px var(--gold);color:transparent}
+
+  .hero-sub{
+    margin-top:30px;max-width:540px;font-size:1.18rem;color:var(--cream);opacity:.92;
+  }
+  .hero-actions{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    font-family:var(--display);font-weight:700;font-size:1rem;
+    padding:15px 28px;border-radius:14px;cursor:pointer;transition:transform .18s ease,background .2s;
+    display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-3px);background:#ffc046}
+  .btn-ghost{border-color:var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+  .ticker{
+    margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;white-space:nowrap;padding:14px 0;position:relative;z-index:2;
+  }
+  .ticker-track{display:inline-flex;gap:42px;animation:scroll 26s linear infinite;font-family:var(--mono);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .ticker-track span b{color:var(--gold)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative}
+  .blk{padding:110px 0}
+  .head{margin-bottom:54px;max-width:760px}
+  .head h2{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(2.4rem,6vw,4.4rem);line-height:.95;letter-spacing:-.02em;
+    text-transform:uppercase;margin-top:14px;
+  }
+  .head h2 span{color:var(--gold)}
+  .head p{margin-top:18px;color:var(--muted);font-size:1.08rem}
+
+  /* ---------- TICKET / MENU ---------- */
+  .menu-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+  .tab{
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line);background:var(--ink-2);color:var(--muted);
+    padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;
+  }
+  .tab[aria-selected="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .tab:hover{color:var(--cream)}
+  .tab[aria-selected="true"]:hover{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+
+  .ticket{
+    --notch:14px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:24px 24px 22px;
+    position:relative;
+    transition:transform .2s ease,border-color .2s ease;
+  }
+  .ticket:hover{transform:translateY(-5px);border-color:rgba(244,177,43,.45)}
+  .ticket::before,.ticket::after{
+    content:"";position:absolute;width:var(--notch);height:var(--notch);
+    background:var(--ink);border-radius:50%;top:calc(50% - var(--notch)/2);
+  }
+  .ticket::before{left:calc(var(--notch)/-2)}
+  .ticket::after{right:calc(var(--notch)/-2)}
+  .ticket .perf{
+    border-top:2px dashed var(--line);margin:16px 0;
+  }
+  .t-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .t-no{font-family:var(--mono);font-size:.8rem;color:var(--gold)}
+  .t-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+  .t-tag.hot{color:var(--ember);border-color:rgba(226,64,28,.4)}
+  .t-tag.veg{color:#7bd06a;border-color:rgba(123,208,106,.4)}
+  .t-tag.star{color:var(--gold);border-color:rgba(244,177,43,.45)}
+  .t-name{font-family:var(--display);font-weight:700;font-size:1.42rem;line-height:1.05;margin-top:14px}
+  .t-desc{color:var(--muted);font-size:.95rem;margin-top:10px}
+
+  .menu-panel{display:none}
+  .menu-panel.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .price-note{margin-top:34px;font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.03em}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .story p{color:var(--cream);opacity:.9;margin-top:18px;max-width:52ch}
+  .story p strong{color:var(--gold);font-weight:600}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .stat{flex:1;min-width:140px;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .stat b{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--gold);display:block;line-height:1}
+  .stat span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* rotating seal */
+  .seal-wrap{display:flex;justify-content:center}
+  .seal{
+    width:min(360px,72vw);aspect-ratio:1;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .seal .ring{position:absolute;inset:0;animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .seal .core{
+    width:58%;aspect-ratio:1;border-radius:50%;
+    border:1px solid var(--line);background:var(--ink-3);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .seal .core .b{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--gold);line-height:.9}
+  .seal .core .s{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .seal svg text{fill:var(--cream);font-family:var(--mono);font-size:7px;letter-spacing:.32em;text-transform:uppercase;opacity:.7}
+
+  /* ---------- VISIT ---------- */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .info-block + .info-block{margin-top:34px}
+  .info-block .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .info-block .big{font-family:var(--display);font-weight:700;font-size:1.4rem}
+  .info-block a.big:hover{color:var(--gold)}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+
+  .hours{width:100%;border-collapse:collapse;font-size:.98rem}
+  .hours tr{border-bottom:1px solid var(--line)}
+  .hours td{padding:13px 0}
+  .hours td:last-child{text-align:right;font-family:var(--mono);font-size:.9rem;color:var(--cream)}
+  .hours tr.today td{color:var(--gold)}
+  .hours tr.today td:last-child{color:var(--gold)}
+  .hours .closed{color:var(--muted)}
+
+  .map-btn{margin-top:22px}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 40px;border-top:1px solid var(--line)}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .foot-brand{font-family:var(--display);font-weight:800;font-size:2.6rem;letter-spacing:-.02em;text-transform:uppercase}
+  .foot-brand b{color:var(--gold)}
+  .foot-meta{font-family:var(--mono);font-size:.78rem;color:var(--muted);line-height:1.9;text-align:right}
+  .foot-meta a:hover{color:var(--gold)}
+  .legal{margin-top:40px;font-family:var(--mono);font-size:.68rem;color:var(--muted);opacity:.7;letter-spacing:.02em}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:860px){
+    .nav-links{
+      position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;gap:0;
+      background:var(--ink);padding:90px 24px 30px;transform:translateY(-105%);
+      transition:transform .35s ease;border-bottom:1px solid var(--line);
+    }
+    .nav-links.show{transform:none}
+    .nav-links a{padding:16px 0;width:100%;border-bottom:1px solid var(--line);font-size:1.1rem}
+    .nav-links .nav-cta{margin-top:18px;text-align:center}
+    .burger-btn{display:block;z-index:60}
+    .story-grid,.visit-grid{grid-template-columns:1fr;gap:42px}
+    .blk{padding:80px 0}
+    .seal{margin:0 auto}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav id="nav">
+  <a href="#top" class="brand"><span class="dot"></span>BURGER<b>BOSS</b></a>
+  <div class="nav-links" id="navlinks">
+    <a href="#menu">Speisekarte</a>
+    <a href="#story">Über uns</a>
+    <a href="#visit">Besuch</a>
+    <a href="tel:+4917643340941" class="nav-cta">0176 433 409 41</a>
+  </div>
+  <button class="burger-btn" id="burgerBtn" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="status" id="status"><span class="led"></span><span id="statusText">Öffnungszeiten werden geladen…</span></div>
+    <h1>Burger<span class="l2">Boss<em>.</em></span></h1>
+    <p class="hero-sub">Hausgemachte Patties aus 100&nbsp;% Halal-Rindfleisch, selbst angerührte Saucen und eine offene Küche – mitten in Kassel an der Hedwigstraße.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">Speisekarte ansehen</a>
+      <a href="tel:+4917643340941" class="btn btn-ghost">Tisch reservieren</a>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span><b>///</b>&nbsp; Halal Beef</span><span><b>///</b>&nbsp; Hausgemachte Saucen</span><span><b>///</b>&nbsp; Offene Küche</span><span><b>///</b>&nbsp; Frische Patties</span><span><b>///</b>&nbsp; Auch Vegan</span><span><b>///</b>&nbsp; 4,7★ · 1.100+ Bewertungen</span>
+      <span><b>///</b>&nbsp; Halal Beef</span><span><b>///</b>&nbsp; Hausgemachte Saucen</span><span><b>///</b>&nbsp; Offene Küche</span><span><b>///</b>&nbsp; Frische Patties</span><span><b>///</b>&nbsp; Auch Vegan</span><span><b>///</b>&nbsp; 4,7★ · 1.100+ Bewertungen</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MENU ================= -->
+<section class="blk" id="menu">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Die Karte</span>
+      <h2>Frisch aus der <span>offenen Küche</span></h2>
+      <p>Jeder Burger wird auf Bestellung gegrillt – auf einem fluffigen Bun, mit hausgemachten Saucen. Tippe dich durch die Kategorien.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="Speisekarte Kategorien">
+      <button class="tab" role="tab" aria-selected="true"  data-panel="beef">Beef Burger</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="chicken">Chicken</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="veggie">Veggie &amp; Vegan</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="fries">Boss Fries</button>
+    </div>
+
+    <!-- BEEF -->
+    <div class="menu-panel active" id="beef">
+      <div class="grid">
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">01</span></div>
+          <div class="t-name">Hamburger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Knackiger Salat, frische Tomaten, rote Zwiebeln, Gewürzgurken, knusprige Röstzwiebeln, hausgemachte Ketchup-Sauce &amp; Mayo.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">02</span><span class="t-tag">Cheddar</span></div>
+          <div class="t-name">El Chapo Cheese Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Mit geschmolzenem Cheddar, Salat, Tomaten, roten Zwiebeln, Gewürzgurken, Röstzwiebeln und hausgemachter Ketchup-Sauce &amp; Mayo.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">03</span><span class="t-tag">ca. 306 g</span></div>
+          <div class="t-name">Double Cheese Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Doppeltes Beef-Patty und doppelt Cheddar, dazu Salat, Tomaten, rote Zwiebeln, Gewürzgurken, Röstzwiebeln und hausgemachte Saucen.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">04</span><span class="t-tag">ca. 450 g</span></div>
+          <div class="t-name">Triple Cheese Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Dreifaches Beef, dreifach Cheddar, Salat, Tomaten, rote Zwiebeln, Gewürzgurken, Röstzwiebeln, hausgemachte Ketchup-Sauce, Mayo &amp; BBQ-Sauce.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">★</span><span class="t-tag star">Signature</span></div>
+          <div class="t-name">Peanuts Beef Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Der Hausklassiker mit besonderer Note – einer der meistbestellten Burger im Laden.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">○</span><span class="t-tag hot">Scharf</span></div>
+          <div class="t-name">Chili Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Ausgewogen scharf, gekrönt mit einer roten Pepperoni für alle, die's feurig mögen.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- CHICKEN -->
+    <div class="menu-panel" id="chicken">
+      <div class="grid">
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">○</span></div>
+          <div class="t-name">Chicken Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Knuspriges Hähnchen-Patty mit frischem Gemüse und hausgemachten Saucen auf fluffigem Bun.</p>
+        </article>
+      </div>
+      <p class="price-note">Mehrere Hähnchen-Varianten vor Ort · Auswahl kann wechseln.</p>
+    </div>
+
+    <!-- VEGGIE -->
+    <div class="menu-panel" id="veggie">
+      <div class="grid">
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">★</span><span class="t-tag veg">Vegan</span></div>
+          <div class="t-name">Vegano Boss</div>
+          <div class="perf"></div>
+          <p class="t-desc">Hausgemachtes Patty aus Quinoa und schwarzen Bohnen, dazu Guacamole und BBQ-Sauce im Brioche-Bun. Kult – und einer der ersten rein pflanzlichen Burger in Kassel.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">○</span><span class="t-tag veg">Vegetarisch</span></div>
+          <div class="t-name">Halloumi Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Gegrillter Halloumi mit frischem Gemüse und hausgemachten Saucen – ein Gäste-Favorit.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">○</span><span class="t-tag veg">Vegan</span></div>
+          <div class="t-name">Falafel Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Knusprige Falafel mit frischem Gemüse und Sauce – herzhaft und würzig.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">○</span><span class="t-tag veg">Vegetarisch</span></div>
+          <div class="t-name">Mushroom Burger</div>
+          <div class="perf"></div>
+          <p class="t-desc">Mit herzhaften Champignons, frischem Gemüse und hausgemachten Saucen.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- FRIES -->
+    <div class="menu-panel" id="fries">
+      <div class="grid">
+        <article class="ticket reveal">
+          <div class="t-name">Pommes</div>
+          <div class="perf"></div>
+          <p class="t-desc">Klassisch, knusprig, frisch frittiert.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-name">Curly Fries</div>
+          <div class="perf"></div>
+          <p class="t-desc">Gedrehte Twister-Pommes – außen knusprig, innen weich.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-name">Süßkartoffel-Pommes</div>
+          <div class="perf"></div>
+          <p class="t-desc">Sweet Potato Fries – von Gästen besonders gelobt.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-top"><span class="t-no">★</span><span class="t-tag star">Beliebt</span></div>
+          <div class="t-name">Chili Cheese Fries</div>
+          <div class="perf"></div>
+          <p class="t-desc">Pommes mit würziger Chili-Käse-Sauce – herzhaft und reichlich.</p>
+        </article>
+        <article class="ticket reveal">
+          <div class="t-name">Zwiebelringe</div>
+          <div class="perf"></div>
+          <p class="t-desc">Knusprig panierte Onion Rings.</p>
+        </article>
+      </div>
+      <p class="price-note">Dazu: Fritz-Kola, Milkshakes, Eistee &amp; mehr.</p>
+    </div>
+
+    <p class="price-note reveal">Preise pro Person ca. €10–20 · Speisekarte und Verfügbarkeit können sich ändern – aktuelle Karte vor Ort.</p>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="blk story" id="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="reveal">
+        <span class="eyebrow">Über uns</span>
+        <div class="head" style="margin-bottom:0">
+          <h2 style="font-size:clamp(2.2rem,5vw,3.6rem)">Hausgemacht.<br><span>Halal.</span> Ehrlich.</h2>
+        </div>
+        <p>In der offenen Küche an der Hedwigstraße entsteht jeder Burger frisch vor deinen Augen. <strong>Patties aus 100&nbsp;% Halal-Rindfleisch</strong>, selbst angerührte Saucen und fluffige Buns – nichts kommt aus der Tüte.</p>
+        <p>Burger Boss gehörte zu den <strong>ersten in Kassel</strong>, die einen rein pflanzlichen Burger auf die Karte gebracht haben. Der Vegano Boss aus Quinoa und schwarzen Bohnen ist bis heute Kult.</p>
+        <div class="stats">
+          <div class="stat"><b>4,7★</b><span>aus 1.100+ Bewertungen</span></div>
+          <div class="stat"><b>100%</b><span>Halal Rindfleisch</span></div>
+          <div class="stat"><b>Vegan</b><span>freundlich seit Tag 1</span></div>
+        </div>
+      </div>
+      <div class="seal-wrap reveal">
+        <div class="seal">
+          <div class="ring">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <defs><path id="circlePath" d="M 50,50 m -41,0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0"/></defs>
+              <text><textPath href="#circlePath" startOffset="0%">Burger Boss · Hedwigstraße 9 · Kassel · Halal · Hausgemacht · </textPath></text>
+            </svg>
+          </div>
+          <div class="core">
+            <span class="b">BOSS</span>
+            <span class="s">Approved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="blk" id="visit">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Besuch &amp; Kontakt</span>
+      <h2>Komm <span>vorbei</span></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="reveal">
+        <div class="info-block">
+          <div class="lbl">Adresse</div>
+          <a class="big" href="https://www.google.com/maps/search/?api=1&query=Burger+Boss+Hedwigstra%C3%9Fe+9+34117+Kassel" target="_blank" rel="noopener">Hedwigstraße 9<br>34117 Kassel-Mitte</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Burger+Boss+Hedwigstra%C3%9Fe+9+34117+Kassel" target="_blank" rel="noopener" class="btn btn-ghost map-btn">Auf Google Maps öffnen</a>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Telefon</div>
+          <a class="big" href="tel:+4917643340941">0176 433 409 41</a>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Instagram</div>
+          <a class="big" href="https://www.instagram.com/burgerboss_kassel/" target="_blank" rel="noopener">@burgerboss_kassel</a>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Gut zu wissen</div>
+          <div class="tagrow">
+            <span class="chip">Drinnen &amp; draußen</span>
+            <span class="chip">Take-away</span>
+            <span class="chip">Reservierung möglich</span>
+            <span class="chip">Barrierefrei</span>
+            <span class="chip">Hundefreundlich</span>
+            <span class="chip">Familienfreundlich</span>
+            <span class="chip">Parkplätze in der Nähe</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="lbl" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Öffnungszeiten</div>
+        <table class="hours" id="hours">
+          <tr data-day="1"><td>Montag</td><td class="closed">Ruhetag</td></tr>
+          <tr data-day="2"><td>Dienstag</td><td>16:00 – 21:00</td></tr>
+          <tr data-day="3"><td>Mittwoch</td><td>16:00 – 21:00</td></tr>
+          <tr data-day="4"><td>Donnerstag</td><td>16:00 – 21:00</td></tr>
+          <tr data-day="5"><td>Freitag</td><td>12:00 – 21:00</td></tr>
+          <tr data-day="6"><td>Samstag</td><td>12:00 – 21:00</td></tr>
+          <tr data-day="0"><td>Sonntag</td><td>16:00 – 21:00</td></tr>
+        </table>
+        <p class="price-note">Angaben ohne Gewähr – an Feiertagen können die Zeiten abweichen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">BURGER<b>BOSS</b></div>
+      <div class="foot-meta">
+        Hedwigstraße 9 · 34117 Kassel<br>
+        <a href="tel:+4917643340941">0176 433 409 41</a> · <a href="https://www.instagram.com/burgerboss_kassel/" target="_blank" rel="noopener">@burgerboss_kassel</a><br>
+        Di–Do &amp; So 16–21 Uhr · Fr–Sa 12–21 Uhr · Mo Ruhetag
+      </div>
+    </div>
+    <p class="legal">Diese Seite basiert auf öffentlich verfügbaren Angaben. Speisekarte, Preise und Öffnungszeiten können sich ändern – bitte vor dem Besuch direkt im Laden bestätigen.</p>
+  </div>
+</footer>
+
+<script>
+  /* ---- Nav scroll + mobile ---- */
+  const nav = document.getElementById('nav');
+  const links = document.getElementById('navlinks');
+  const btn = document.getElementById('burgerBtn');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+  btn.addEventListener('click', () => links.classList.toggle('show'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('show')));
+
+  /* ---- Menu tabs ---- */
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+    tab.setAttribute('aria-selected', 'true');
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    const panel = document.getElementById(tab.dataset.panel);
+    panel.classList.add('active');
+    panel.querySelectorAll('.reveal').forEach(r => r.classList.add('in'));
+  }));
+
+  /* ---- Live opening status (uses visitor's local time) ---- */
+  const hoursMap = { 0:[16,21], 1:null, 2:[16,21], 3:[16,21], 4:[16,21], 5:[12,21], 6:[12,21] };
+  const dayNames = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  function pad(n){ return (n<10?'0':'')+n; }
+  function renderStatus(){
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours()*60 + now.getMinutes();
+    const today = hoursMap[day];
+    const el = document.getElementById('status');
+    const txt = document.getElementById('statusText');
+    let open = false;
+    if (today){
+      const [o,c] = today;
+      open = mins >= o*60 && mins < c*60;
+    }
+    if (open){
+      el.classList.add('open');
+      txt.textContent = 'Jetzt geöffnet · bis ' + pad(today[1]) + ':00 Uhr';
+    } else {
+      el.classList.add('closed');
+      // find next opening day
+      let nd = day, found = null;
+      for (let i=1; i<=7; i++){
+        const d = (day + i) % 7;
+        if (hoursMap[d]){ found = {d, o:hoursMap[d][0], rel:i}; break; }
+      }
+      // maybe opens later today
+      if (today && mins < today[0]*60){
+        txt.textContent = 'Geschlossen · öffnet heute ' + pad(today[0]) + ':00 Uhr';
+      } else if (found){
+        const label = found.rel === 1 ? 'morgen' : dayNames[found.d];
+        txt.textContent = 'Geschlossen · öffnet ' + label + ' ' + pad(found.o) + ':00 Uhr';
+      } else {
+        txt.textContent = 'Aktuell geschlossen';
+      }
+    }
+    // highlight today's row
+    const row = document.querySelector('#hours tr[data-day="'+day+'"]');
+    if (row) row.classList.add('today');
+  }
+  renderStatus();
+
+  /* ---- Scroll reveal ---- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
